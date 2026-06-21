@@ -9,8 +9,26 @@ import {
   COMPANY_FINANCIALS_WIDGET_CONFIG,
 } from "@/lib/constants";
 
+import { auth } from "@/lib/better-auth/auth";
+import { headers } from "next/headers";
+import { getWatchlistSymbolsByEmail } from "@/lib/actions/watchlist.actions";
+
 export default async function StockDetails({ params }: StockDetailsPageProps) {
   const { symbol } = await params;
+  const upper = symbol.toUpperCase();
+
+  // GET USER SESSION
+  const session = await auth.api.getSession({ headers: await headers() });
+  const email = session?.user?.email;
+
+  // GET USER WATCHLIST
+  const watchlistSymbols = email
+    ? await getWatchlistSymbolsByEmail(email)
+    : [];
+
+  // CHECK IF STOCK IS ALREADY ADDED
+  const isInWatchlist = watchlistSymbols.includes(upper);
+
   const scriptUrl = `https://s3.tradingview.com/external-embedding/embed-widget-`;
 
   return (
@@ -41,8 +59,13 @@ export default async function StockDetails({ params }: StockDetailsPageProps) {
 
         {/* Right column */}
         <div className="flex flex-col gap-6">
+          {/* FIXED WATCHLIST BUTTON */}
           <div className="flex items-center justify-between">
-            <WatchlistButton symbol={symbol.toUpperCase()} company={symbol.toUpperCase()} isInWatchlist={false} />
+            <WatchlistButton 
+              symbol={upper}
+              company={upper}       // TEMPORARY
+              isInWatchlist={isInWatchlist}
+            />
           </div>
 
           <TradingViewWidget

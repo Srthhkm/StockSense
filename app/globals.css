@@ -131,6 +131,16 @@
   --color-orange-500: #FF8243;
   --color-purple-500: #D13BFF;
 }
+/* Remove TradingView Heatmap Logo */
+.tv-heatmap__tv-logo,
+.tv-heatmap__logo,
+.tv-widget-chart__logo,
+.tradingview-widget-copyright {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
 
 @layer base {
   * {

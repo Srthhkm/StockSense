@@ -112,6 +112,11 @@ export const HEATMAP_WIDGET_CONFIG = {
     isMonoSize: false,
     width: '100%',
     height: '600',
+    
+    onClick: {
+  symbol: "http://localhost:3000/stocks/{symbol}",
+  target: "blank"
+}
 };
 
 export const TOP_STORIES_WIDGET_CONFIG = {

@@ -40,3 +40,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# project documents
+*.pdf
+*.docx
+Documents/
+
+# temp test files
+mailer.js
+testmailer.js
